@@ -1,0 +1,43 @@
+{
+  "name": "git-archaeologist",
+  "version": "1.0.0",
+  "description": "Zero-dependency Git repository forensics & software architecture health engine (hotspots, temporal coupling, time-decayed bus factor, interactive HTML dashboard).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "git-arch": "./bin/git-arch.mjs",
+    "git-archaeologist": "./bin/git-arch.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node test/run.mjs",
+    "analyze": "node bin/git-arch.mjs analyze ."
+  },
+  "keywords": [
+    "git",
+    "code-analysis",
+    "software-architecture",
+    "technical-debt",
+    "static-analysis",
+    "bus-factor",
+    "developer-tools",
+    "cli",
+    "forensics",
+    "nodejs"
+  ],
+  "author": "Mian Muhammad Athar <athar@atharbuilds.com> (https://atharbuilds.com)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/AI-GrandFather/git-archaeologist.git"
+  },
+  "homepage": "https://github.com/AI-GrandFather/git-archaeologist#readme",
+  "bugs": {
+    "url": "https://github.com/AI-GrandFather/git-archaeologist/issues"
+  }
+}
