@@ -7,6 +7,15 @@ const HASH_COMMENT_EXTS = new Set([
 
 const DASH_COMMENT_EXTS = new Set([".sql", ".lua", ".hs", ".elm", ".ada"]);
 
+// Prose has no code structure to measure, so it never counts as a hotspot.
+const PROSE_EXTS = new Set([".md", ".mdx", ".markdown", ".txt", ".rst", ".adoc", ".log", ".csv", ".tsv", ".svg", ".patch"]);
+
+// Markup, styles and data can be long and nested, but words like "for" and "and" are not branches there.
+const NO_BRANCH_EXTS = new Set([
+  ".css", ".scss", ".sass", ".less", ".html", ".htm", ".xml", ".json", ".jsonc", ".json5",
+  ".yml", ".yaml", ".toml", ".ini", ".plist", ".graphql", ".proto",
+]);
+
 // Control-flow keywords and boolean operators that increase branching complexity
 const BRANCH_KEYWORD_RE = /\b(?:if|elif|else\s+if|for|while|switch|case|catch|except|rescue|match|when|guard|until|unless)\b/g;
 const BOOL_OP_RE = /(&&|\|\||\?\?|\band\b|\bor\b)/g;
@@ -129,6 +138,8 @@ export function analyzeSourceComplexity(source, ext = "") {
     codeLines += 1;
     indentSpaces.push(leadingSpaces(raw));
 
+    if (NO_BRANCH_EXTS.has(lowerExt)) continue;
+
     const kwMatches = code.match(BRANCH_KEYWORD_RE);
     if (kwMatches) branchPoints += kwMatches.length;
 
@@ -197,9 +208,11 @@ export function analyzeSourceComplexity(source, ext = "") {
 
 /**
  * Estimate complexity for a file on disk.
- * Returns null if the file does not exist or looks binary.
+ * Returns null if the file does not exist, looks binary, or is prose.
  */
 export async function estimateComplexity(filePath) {
+  if (PROSE_EXTS.has(path.extname(filePath).toLowerCase())) return null;
+
   let buf;
   try {
     buf = await fs.readFile(filePath);

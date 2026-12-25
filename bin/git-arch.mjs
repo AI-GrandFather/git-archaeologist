@@ -10,7 +10,7 @@ import {
   formatHotspotsReport,
 } from "../src/format-cli.mjs";
 
-const VERSION = "1.0.0";
+const VERSION = "1.1.0";
 
 const HELP = `git-archaeologist v${VERSION} — Zero-Dependency Git Repository Forensics
 

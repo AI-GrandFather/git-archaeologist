@@ -1,6 +1,6 @@
 {
-  "name": "git-archaeologist",
-  "version": "1.0.0",
+  "name": "@atharmushtaq9/git-archaeologist",
+  "version": "1.1.0",
   "description": "Zero-dependency Git repository forensics & software architecture health engine (hotspots, temporal coupling, time-decayed bus factor, interactive HTML dashboard).",
   "type": "module",
   "main": "./src/index.mjs",
@@ -39,5 +39,15 @@
   "homepage": "https://github.com/AI-GrandFather/git-archaeologist#readme",
   "bugs": {
     "url": "https://github.com/AI-GrandFather/git-archaeologist/issues"
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ]
 }

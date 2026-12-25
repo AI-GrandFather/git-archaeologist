@@ -13,6 +13,16 @@ No SaaS account. No AST parser installs. No external npm dependencies. Just Node
 
 ---
 
+![Terminal demo of git-archaeologist](docs/demo.svg)
+
+Run it without cloning or installing (Node.js 20 or newer):
+
+```bash
+npx github:AI-GrandFather/git-archaeologist hotspots ./express --top 12
+```
+
+[What changed in the latest version](CHANGELOG.md)
+
 ## Why git-archaeologist?
 
 Static linters tell you what looks complicated today. They cannot tell you whether a complicated file actually hurts you.
@@ -85,7 +95,7 @@ git-arch analyze . --html report.html
 ```yaml
 - name: Architecture Health Gate
   run: |
-    npx git-archaeologist ci-gate . \
+    npx github:AI-GrandFather/git-archaeologist ci-gate . \
       --since 12m \
       --max-hotspot 90 \
       --min-bus-factor 2 \
@@ -124,7 +134,7 @@ The **Bus Factor** is the minimum number of authors whose cumulative weighted sh
 ## Programmatic API
 
 ```js
-import { analyzeRepo, generateHtmlReport } from "git-archaeologist";
+import { analyzeRepo, generateHtmlReport } from "@atharmushtaq9/git-archaeologist";
 import fs from "node:fs/promises";
 
 const report = await analyzeRepo("./my-repo", {

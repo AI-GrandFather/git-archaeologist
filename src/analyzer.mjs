@@ -156,7 +156,7 @@ export async function analyzeRepo(repoPath = ".", options = {}) {
   return {
     meta: {
       tool: "git-archaeologist",
-      version: "1.0.0",
+      version: "1.1.0",
       generatedAt: new Date().toISOString(),
       options: {
         since,
