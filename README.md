@@ -1,5 +1,10 @@
 # git-archaeologist
 
+[![CI](https://github.com/AI-GrandFather/git-archaeologist/actions/workflows/ci.yml/badge.svg)](https://github.com/AI-GrandFather/git-archaeologist/actions/workflows/ci.yml)
+[![Node](https://img.shields.io/badge/node-%3E%3D20.0.0-brightgreen)](https://nodejs.org/)
+[![Dependencies](https://img.shields.io/badge/dependencies-0-blue)](./package.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-yellow.svg)](./LICENSE)
+
 Zero-dependency Git repository forensics and software architecture health engine.
 
 Point it at any local Git repository to uncover **Churn × Complexity hotspots**, **hidden temporal coupling across directories**, **time-decayed Bus-Factor risks**, **knowledge silos**, and **bug-fix velocity trends** — via CLI tables, JSON, CI gates, or a self-contained offline HTML Executive Dashboard.
