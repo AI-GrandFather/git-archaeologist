@@ -8,8 +8,8 @@
     ".": "./src/index.mjs"
   },
   "bin": {
-    "git-arch": "./bin/git-arch.mjs",
-    "git-archaeologist": "./bin/git-arch.mjs"
+    "git-arch": "bin/git-arch.mjs",
+    "git-archaeologist": "bin/git-arch.mjs"
   },
   "engines": {
     "node": ">=20.0.0"
@@ -34,7 +34,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/AI-GrandFather/git-archaeologist.git"
+    "url": "git+https://github.com/AI-GrandFather/git-archaeologist.git"
   },
   "homepage": "https://github.com/AI-GrandFather/git-archaeologist#readme",
   "bugs": {
